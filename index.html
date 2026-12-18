@@ -20,9 +20,9 @@
   <meta name="twitter:description" content="Straightforward, mobile-friendly websites for trades and local businesses across the UK.">
   <meta name="theme-color" content="#0f172a">
   <title>Kiln & Code — Websites built to win more work</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css?v=2">
   <script src="/assets/analytics-consent.js" defer></script>
-  <script src="/assets/trades.js" defer></script>
+  <script src="/assets/trades.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -79,26 +79,35 @@
     <div class="wrap">
       <span class="tag">Interactive examples</span>
       <h2 id="preview-heading">Try a website for your trade</h2>
-      <p class="lead">Pick a trade, then try the quote button as a customer. These are fictional examples. Your choices stay in your browser.</p>
+      <p class="lead">Choose a trade, try your own business name and town, then request a sample quote as a customer. These examples are fictional.</p>
       <div class="switcher" role="group" aria-label="Choose an example trade">
         <button type="button" aria-pressed="true" data-preview="metalwork">Metalwork</button>
         <button type="button" aria-pressed="false" data-preview="joinery">Joinery</button>
         <button type="button" aria-pressed="false" data-preview="roofing">Roofing</button>
         <button type="button" aria-pressed="false" data-preview="decorating">Decorating</button>
       </div>
-      <div id="trade-site" data-skin="metalwork">
+      <details id="personalise" hidden>
+        <summary data-ga-event="preview_editor" data-ga-label="trade_example">Try your business name and town</summary>
+        <div class="preview-fields">
+          <label>Business name<input id="preview-name" type="text" maxlength="55" autocomplete="off" spellcheck="false" placeholder="e.g. Forth Metalwork"></label>
+          <label>Town or area<input id="preview-town" type="text" maxlength="42" autocomplete="off" spellcheck="false" placeholder="e.g. Falkirk"></label>
+          <div><button type="button" id="see-preview">See preview ↓</button><button type="button" id="clear-preview">Reset</button></div>
+        </div>
+        <p>Both fields are optional. Your details stay in this browser unless you share them.</p>
+      </details>
+      <div id="trade-site" data-skin="metalwork" tabindex="-1">
         <div class="folio-bar"><span class="folio-wordmark"><svg width="23" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V8l10-6 10 6v12M7 20v-9l5-3 5 3v9M12 20v-6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span id="trade-name">Forth Metalwork</span></span><span class="concept-mark">Concept site</span></div>
         <div class="folio-main">
           <div class="folio-copy">
             <p id="trade-location">Falkirk &amp; Central Scotland</p>
-            <h3 id="trade-title" aria-live="polite">Steel gates, made to fit.</h3>
+            <h3 id="trade-title">Steel gates, made to fit.</h3>
             <p id="trade-copy">From a single garden gate to a pair of driveway gates, choose a finish and tell us the size of your opening.</p>
             <button id="open-quote" type="button" aria-haspopup="dialog">Request a quote <span aria-hidden="true">↗</span></button>
           </div>
           <div class="folio-art"><img id="trade-image" src="/assets/metalwork.svg" width="640" height="440" alt="Illustration of a pair of arched steel gates between stone pillars"></div>
         </div>
       </div>
-      <div class="try-bottom"><p id="trade-explain">The sample asks about the opening, finish and fitting so a fabricator can see what the job involves.</p><a href="#enquiry" data-ga-event="cta_click" data-ga-label="preview_mockup">Get a free mock-up for my business <span aria-hidden="true">→</span></a></div>
+      <div class="try-bottom"><p id="trade-explain">The sample asks about the opening, finish and fitting so a fabricator can see what the job involves.</p><a id="preview-next" href="#enquiry" data-ga-event="cta_click" data-ga-label="preview_mockup">Get a free mock-up for my business →</a></div>
       <noscript><p>Enable JavaScript to switch trades and try the quote example, or <a href="#enquiry">request your own mock-up</a>.</p></noscript>
       <dialog id="quote-demo" aria-labelledby="q-title">
         <div class="q-head"><span class="tag">Example only</span><button type="button" id="q-close" aria-label="Close example">×</button></div>
@@ -114,10 +123,10 @@
   <section class="section">
     <div class="wrap">
       <span class="tag">Why Kiln & Code</span>
-      <h2>Built to be useful, not just look nice.</h2>
+      <h2>Make it easy to ask for a quote.</h2>
       <div class="cards">
         <article class="card"><h3>Clear message</h3><p>Your services and area are obvious within seconds, so customers do not have to hunt for the basics.</p></article>
-        <article class="card"><h3>Built for phones</h3><p>Most local customers will visit on mobile. Every layout is designed with that in mind first.</p></article>
+        <article class="card"><h3>Built for phones</h3><p>Customers can check your work, call you or request a quote from their phone.</p></article>
         <article class="card"><h3>Easy enquiries</h3><p>Calls and quote requests are put where customers actually need them, instead of hiding behind menus.</p></article>
       </div>
     </div>
@@ -191,12 +200,13 @@
         <a class="btn primary" href="https://www.facebook.com/Kilnandcode" target="_blank" rel="noopener noreferrer" data-ga-event="facebook_click" data-ga-label="enquiry_page">Open Kiln &amp; Code on Facebook ↗</a>
       </div>
       <p class="small-note">Choose <strong>Message</strong> on the page. If you can’t see it, <a href="https://www.facebook.com/122106747045488993/posts/122109705801488993" target="_blank" rel="noopener noreferrer">comment “mock-up” on this post</a>. Keep your contact details private. You’ll need a Facebook account.</p>
-      <details class="helper">
-        <summary>Help me write my message</summary>
+      <details class="helper" id="message-helper" tabindex="-1">
+        <summary id="message-heading">Help me write my message</summary>
         <div class="brief-fields">
+          <div class="field"><label for="brief-name">Business name</label><input id="brief-name" maxlength="55" placeholder="e.g. Forth Metalwork" autocomplete="off" spellcheck="false"></div>
           <div class="field"><label for="trade">Your trade</label><input id="trade" maxlength="65" placeholder="e.g. metal fabrication" autocomplete="off"></div>
           <div class="field"><label for="area">Where you work</label><input id="area" maxlength="70" placeholder="e.g. Falkirk and Stirling" autocomplete="off"></div>
-          <div class="field full"><label for="job">Work you’d like more of</label><input id="job" maxlength="110" placeholder="e.g. driveway gates and railings" autocomplete="off"></div>
+          <div class="field"><label for="job">Work you’d like more of</label><input id="job" maxlength="110" placeholder="e.g. driveway gates and railings" autocomplete="off"></div>
         </div>
         <p id="brief-text">Hi Kiln &amp; Code, could I see a free homepage mock-up for my business?</p>
         <div class="contact-links">
@@ -213,7 +223,7 @@
   <div class="wrap legal-wrap">
     <details class="legal-details">
       <summary>Privacy Policy</summary>
-      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Privacy Policy</h1><p>Last updated 18 December 2026</p><div class="box">Contact <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> by private message.</div><p>Kiln & Code is a web-design business based in Scotland and serving the UK. This notice explains how personal information is handled when you visit the website, make an enquiry, become a client, or receive limited business-to-business outreach from us.</p><h2>Information we collect</h2><p>When you contact us, we may receive your name, email address, phone number, business details and any information you choose to send. For targeted business outreach, we may also record limited public business-contact information such as a business name, contact name or role where publicly listed, business email or phone number, company status, website status, source links and outreach or opt-out history.</p><h2>Where business-contact information comes from</h2><p>Business-contact information used for outreach may come from publicly available sources such as a business website, Companies House, public trade or local-authority directories, and reputable business listings. Public availability does not by itself mean that a person has consented to marketing.</p><h2>Why we use information</h2><p>We use information to respond to enquiries, prepare website mock-ups and quotes, deliver agreed services, manage payments, keep appropriate business records and, where permitted, carry out proportionate business-to-business outreach. Depending on the situation, our lawful basis may include taking steps at your request before a contract, performing a contract, complying with legal obligations, or legitimate interests after considering the impact on the individual.</p><h2>Business outreach and your choices</h2><p>Our unsolicited email outreach is aimed at corporate businesses and uses verified public business contact routes. We identify Kiln & Code in the message and provide a simple way to object or opt out. We do not treat a public email address as consent, and we do not knowingly send unsolicited electronic-mail marketing to sole traders or other individual subscribers unless a lawful PECR route applies. To object to direct marketing, send a private message to <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> identifying the business address you want removed.</p><h2>Website examples and messages</h2><p>The example quote requests and draft message tool run in your browser. We do not receive those answers or draft text through this page. If you choose to contact us on Facebook, Meta processes your information under its own privacy policy. Comments are public. Please send contact details only in a private message. Our former email enquiry form used FormSubmit and is currently paused.</p><h2>Analytics and cookie choices</h2><p>Google Analytics is optional on this website. It is not loaded unless you choose to accept analytics cookies. If you accept, Google Analytics may set analytics cookies and collect information about visits and pages viewed so we can understand how the site is being used and improve it. Your analytics choice is stored on your device so the website can remember it. You can change your choice at any time using the Cookie settings link in the footer.</p><h2>Who may receive information</h2><p>We may use service providers such as email, website hosting, cloud storage, form delivery and payment providers where necessary to run the business. These providers process information under their own terms and data-protection obligations. We do not sell personal information.</p><h2>How long we keep it</h2><p>We keep information only for as long as reasonably needed for the enquiry, project, accounting, legal, support or outreach purpose for which it was collected. If you object to marketing or opt out, we may keep a minimal suppression record, such as the business/contact identifier and opt-out date, so we can honour that request and avoid contacting you again.</p><h2>Your rights</h2><p>Depending on UK data-protection law and your circumstances, you may have rights to access, correct, erase, restrict or object to certain uses of your information. You have an absolute right to object to the use of your personal data for direct marketing. You may also complain to the UK Information Commissioner’s Office (ICO).</p><h2>Updates</h2><p>We regularly review this notice and will update it if our website, outreach process or service providers materially change how personal information is handled.</p></main></div>
+      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Privacy Policy</h1><p>Last updated 18 December 2026</p><div class="box">Contact <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> by private message.</div><p>Kiln & Code is a web-design business based in Scotland and serving the UK. This notice explains how personal information is handled when you visit the website, make an enquiry, become a client, or receive limited business-to-business outreach from us.</p><h2>Information we collect</h2><p>When you contact us, we may receive your name, email address, phone number, business details and any information you choose to send. For targeted business outreach, we may also record limited public business-contact information such as a business name, contact name or role where publicly listed, business email or phone number, company status, website status, source links and outreach or opt-out history.</p><h2>Where business-contact information comes from</h2><p>Business-contact information used for outreach may come from publicly available sources such as a business website, Companies House, public trade or local-authority directories, and reputable business listings. Public availability does not by itself mean that a person has consented to marketing.</p><h2>Why we use information</h2><p>We use information to respond to enquiries, prepare website mock-ups and quotes, deliver agreed services, manage payments, keep appropriate business records and, where permitted, carry out proportionate business-to-business outreach. Depending on the situation, our lawful basis may include taking steps at your request before a contract, performing a contract, complying with legal obligations, or legitimate interests after considering the impact on the individual.</p><h2>Business outreach and your choices</h2><p>Our unsolicited email outreach is aimed at corporate businesses and uses verified public business contact routes. We identify Kiln & Code in the message and provide a simple way to object or opt out. We do not treat a public email address as consent, and we do not knowingly send unsolicited electronic-mail marketing to sole traders or other individual subscribers unless a lawful PECR route applies. To object to direct marketing, send a private message to <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> identifying the business address you want removed.</p><h2>Website examples and messages</h2><p>The personalised previews, sample quote requests and draft messages run in your browser. This page does not send us the details you enter. If you choose to contact us on Facebook, Meta processes your information under its own privacy policy. Comments are public. Please send contact details only in a private message. Our former email enquiry form used FormSubmit and is currently paused.</p><h2>Analytics and cookie choices</h2><p>Google Analytics is optional on this website. It is not loaded unless you choose to accept analytics cookies. If you accept, Google Analytics may set analytics cookies and collect information about visits and pages viewed so we can understand how the site is being used and improve it. Your analytics choice is stored on your device so the website can remember it. You can change your choice at any time using the Cookie settings link in the footer.</p><h2>Who may receive information</h2><p>We may use service providers such as email, website hosting, cloud storage, form delivery and payment providers where necessary to run the business. These providers process information under their own terms and data-protection obligations. We do not sell personal information.</p><h2>How long we keep it</h2><p>We keep information only for as long as reasonably needed for the enquiry, project, accounting, legal, support or outreach purpose for which it was collected. If you object to marketing or opt out, we may keep a minimal suppression record, such as the business/contact identifier and opt-out date, so we can honour that request and avoid contacting you again.</p><h2>Your rights</h2><p>Depending on UK data-protection law and your circumstances, you may have rights to access, correct, erase, restrict or object to certain uses of your information. You have an absolute right to object to the use of your personal data for direct marketing. You may also complain to the UK Information Commissioner’s Office (ICO).</p><h2>Updates</h2><p>We regularly review this notice and will update it if our website, outreach process or service providers materially change how personal information is handled.</p></main></div>
     </details>
   </div>
 </section>

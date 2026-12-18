@@ -190,3 +190,24 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:374px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between;gap:8px}.folio-copy h3{font-size:34px}.contact{padding:20px}.card{padding:18px}.price{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cookie-banner{transition:none}}
+
+/* Personalised examples */
+#personalise{margin:-3px 0 17px;color:var(--ink)}
+#personalise summary{font-size:16px;color:var(--accent-dark);font-weight:720;cursor:pointer;width:fit-content;padding:8px 0}
+#personalise[open]{background:#f5f8fc;border:1px solid #dae4f2;padding:10px 20px 15px;border-radius:13px}
+#personalise p{margin:12px 0 0;font-size:14px;color:#46566b}
+.preview-fields{display:grid;align-items:end;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:14px;margin-top:8px}
+.preview-fields label{display:grid;gap:5px;font-size:14px;font-weight:700}
+.preview-fields input{width:100%;min-width:0;border:1px solid #9dafc8;border-radius:8px;padding:11px 13px;line-height:1.35;font:400 16px/1.35 system-ui;color:var(--ink);background:white}
+.preview-fields input:focus-visible{outline:3px solid #80adf8;outline-offset:1px}
+.preview-fields button{border:none;font:inherit;font-weight:700;cursor:pointer;background:inherit;color:var(--accent-dark);padding:11px 14px;min-height:46px}
+#see-preview{background:var(--accent-dark);color:#fff;border-radius:8px}
+#trade-site:focus-visible{outline:3px solid #86abf0;outline-offset:3px}
+.folio-wordmark,.folio-copy,.preview-fields label{min-width:0;overflow-wrap:anywhere}
+.folio-wordmark svg,.concept-mark{flex:none}
+#trade-name,#trade-location,#trade-title,#q-response{overflow-wrap:anywhere}
+#trade-name{letter-spacing:-.035em}
+#trade-title{hyphens:auto}
+#message-helper,#trade-site{scroll-margin-top:14px}
+@media(max-width:800px){.preview-fields{grid-template-columns:1fr 1fr}.preview-fields div{grid-column:1/-1}}
+@media(max-width:540px){.preview-fields{grid-template-columns:1fr;gap:10px}#personalise[open]{padding:6px 13px 14px}.preview-fields button{font-size:15px;padding:10px 12px}#personalise summary{font-size:15px}}
