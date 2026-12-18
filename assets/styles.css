@@ -106,3 +106,87 @@
 .cookie-actions button{appearance:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:11px;padding:11px 14px;font:inherit;font-weight:800;cursor:pointer}
 .cookie-actions button:hover{background:#f8fafc}
 @media(max-width:700px){.cookie-banner{align-items:stretch;flex-direction:column}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button{width:100%}}
+
+/* Interactive trade examples */
+html{scroll-padding-top:76px}
+.cookie-banner[hidden]{display:none}
+.contact .tag{color:#99c1ff}
+.contact .btn.secondary{color:#0f172a}
+.contact .small-note{font-size:14px;max-width:760px}
+.contact .small-note a{color:#bcd8ff}
+.helper{max-width:785px;margin:20px 0;border-block:1px solid #394763;padding:17px 0}
+.helper summary{cursor:pointer;font-weight:700}
+.brief-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.brief-fields .field{min-width:0}
+.helper button{font:inherit;font-weight:750;cursor:pointer}
+#brief-text{background:#1e2e49;color:#f4f8ff;padding:18px 22px;border-radius:12px;overflow-wrap:anywhere;user-select:all}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d59017;outline-offset:4px}
+.switcher{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 18px}
+.switcher button{font:inherit;cursor:pointer;font-weight:680;color:#334155;border:1px solid #c5d0de;border-radius:10px;padding:10px 20px;background:white}
+.switcher button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.switcher button:hover{border-color:var(--accent)}
+#trade-site{--paper:#fff7e9;--deep:#133737;--rule:#ccbeac;--tone:#305451;border-radius:17px;overflow:hidden;color:var(--deep);background:var(--paper);border:1px solid var(--rule)}
+#trade-site[data-skin=joinery]{--paper:#f6f3e9;--deep:#233d31;--rule:#cfc9b4;--tone:#445948}
+#trade-site[data-skin=roofing]{--paper:#eff4f8;--deep:#183044;--rule:#b5c5cf;--tone:#3c5066}
+#trade-site[data-skin=decorating]{--paper:#fff2e8;--deep:#6e3426;--rule:#e5bca6;--tone:#784937}
+.folio-bar,.folio-wordmark,.try-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.folio-bar{padding:18px 3.6%;border-bottom:1px solid var(--rule)}
+.folio-wordmark{font-size:clamp(18px,2vw,24px);font-weight:840;line-height:1.1;letter-spacing:-.05em;gap:8px}
+.concept-mark,#trade-location{font-size:12px;letter-spacing:.095em;text-transform:uppercase;font-weight:760;color:var(--tone);margin:0}
+.folio-main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.folio-art{position:relative;min-height:355px}
+.folio-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.folio-copy{padding:clamp(26px,3.8vw,50px) 8%;align-self:center}
+.folio-copy h3{font:normal clamp(39px,4.45vw,65px)/1.01 Georgia,'Times New Roman',serif;letter-spacing:-.056em;margin:19px 0;text-wrap:balance}
+#trade-copy{color:var(--tone);max-width:41ch;margin:0}
+#open-quote{display:inline-flex;align-items:center;gap:26px;margin-top:26px;border:none;cursor:pointer;font:inherit;font-weight:650;padding:14px 21px;background:var(--deep);color:white;border-radius:4px}
+#open-quote:hover{filter:brightness(1.2)}
+.try-bottom{margin-top:20px;gap:24px;font-size:15px}
+.try-bottom p{max-width:66ch;margin:0;color:#45576e}
+.try-bottom a{color:#1d4ed8;font-weight:750;text-underline-offset:3px}
+#quote-demo{padding:28px 30px;width:min(550px,93vw);max-height:92vh;max-height:92dvh;overscroll-behavior:contain;color:var(--ink);background:#fff;border-radius:20px;box-shadow:0 20px 120px #0f172a30;border:1px solid var(--line)}
+#quote-demo::backdrop{background:rgba(8,19,36,.7)}
+#quote-demo h3{margin:4px 0 8px;font-size:27px;line-height:1.12;letter-spacing:-.035em}
+.q-head{display:flex;align-items:center;justify-content:space-between}
+#q-close{background:#eaf1fa;border-radius:50%;width:40px;height:40px;cursor:pointer;border:none;color:var(--ink);font:24px/1 system-ui}
+#quote-demo .fine{font-size:15px;color:#506075;margin:10px 0 16px}
+#questions{display:grid;gap:13px}
+#questions label{display:grid;min-width:0;gap:4px;font-size:14px;font-weight:700}
+#questions select{width:100%;min-width:0;border:1px solid #b5c3d1;border-radius:8px;font:400 16px/1.4 system-ui;color:var(--ink);background:white;padding:9px;min-height:44px}
+.q-answer{background:var(--soft);border-radius:10px;padding:16px 18px;margin:20px 0}
+.q-answer p{margin:4px 0 0}
+body:has(dialog[open]){overflow:hidden}
+#work{padding-top:54px}
+.stat{padding:12px}
+.stat strong{font-size:clamp(20px,1.85vw,24px);white-space:nowrap}
+.hero-grid>*,.stats>*,.cards>*,.folio-main>*{min-width:0}
+.nav .btn.primary{color:white}
+@media(max-width:1000px) and (min-width:821px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.panel{padding:24px}.hero-grid{gap:26px}}
+@media(max-width:820px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .folio-copy{padding:28px}
+  .folio-main{grid-template-columns:1fr}
+  .folio-art{order:-1;min-height:0;aspect-ratio:2.1}
+  .folio-art img{object-position:center 57%}
+  .folio-bar{padding:18px 24px}
+  .try-bottom{align-items:start;flex-direction:column;gap:10px}
+  .brief-fields{grid-template-columns:1fr}
+  #work{padding-top:36px}
+}
+@media(max-width:550px){
+  .stats{gap:6px}.stat{padding:10px 6px;font-size:12px}.stat strong{font-size:17px}
+  .panel,.contact{padding:22px}.contact .btn{width:100%}
+  .nav .wrap{gap:8px}.nav .btn{padding:10px 11px}.brand{font-size:20px}
+  h1{font-size:clamp(40px,11vw,55px)}.hero{padding:42px 0}.section{padding:46px 0}
+  .switcher{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:17px}
+  .switcher button{padding:10px;font-size:15px}
+  .folio-bar{padding:14px 15px;gap:6px}.concept-mark{font-size:10px;letter-spacing:.06em}
+  .folio-wordmark{font-size:16px}.folio-wordmark svg{width:19px;flex:none}
+  .folio-copy{padding:22px}.folio-copy h3{font-size:38px;margin:12px 0}
+  #open-quote{margin-top:18px}#quote-demo{padding:19px}
+  .cookie-banner{max-height:79dvh;overflow:auto;gap:10px;padding:14px;font-size:14px}
+  .cookie-actions button{padding:10px 5px}
+  .footer-row{overflow-wrap:anywhere}
+}
+@media(max-width:374px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between;gap:8px}.folio-copy h3{font-size:34px}.contact{padding:20px}.card{padding:18px}.price{font-size:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.cookie-banner{transition:none}}

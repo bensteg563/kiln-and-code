@@ -11,20 +11,25 @@
   <meta property="og:description" content="Straightforward, mobile-friendly websites for trades and local businesses across the UK.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.kilnandcode.co.uk/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.kilnandcode.co.uk/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Kiln &amp; Code example website for a fictional steel gate fabricator">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kiln & Code — Websites built to win more work">
   <meta name="twitter:description" content="Straightforward, mobile-friendly websites for trades and local businesses across the UK.">
   <meta name="theme-color" content="#0f172a">
   <title>Kiln & Code — Websites built to win more work</title>
   <link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/analytics-consent.js" defer></script>
+  <script src="/assets/trades.js" defer></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"ProfessionalService",
     "name":"Kiln & Code",
     "url":"https://www.kilnandcode.co.uk",
-    "email":"hello@kilnandcode.co.uk",
+    "sameAs":["https://www.facebook.com/Kilnandcode"],
     "areaServed":"United Kingdom",
     "description":"Web design for trades and local businesses across the UK."
   }
@@ -47,11 +52,11 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">UK web design for trades & local businesses</span>
-        <h1>Websites built to win more work.</h1>
-        <p>Simple, professional websites that make your business easier to trust, easier to understand and easier to contact — without agency-level prices or unnecessary complexity.</p>
+        <h1>Trade websites for better quote requests.</h1>
+        <p>Show customers what you make, where you work and what you need to give them a quote. Try an example for your trade below.</p>
         <div class="actions">
           <a class="btn primary" href="#enquiry" data-ga-event="cta_click" data-ga-label="hero_free_mockup">Ask for a free homepage mock-up</a>
-          <a class="btn secondary" href="#work">See example styles</a>
+          <a class="btn secondary" href="#work">Try a trade example</a>
         </div>
         <div class="trust-row">
           <span>Mobile-friendly</span><span>Clear pricing</span><span>Built for local businesses</span>
@@ -59,8 +64,8 @@
       </div>
 
       <aside class="panel">
-        <small>Built for small businesses that want less hassle</small>
-        <h2>A proper website without turning it into a massive project.</h2>
+        <small>Clear starting prices</small>
+        <h2>Choose what your business needs.</h2>
         <div class="stats">
           <div class="stat"><strong>£149</strong><span>starter from</span></div>
           <div class="stat"><strong>£349</strong><span>business from</span></div>
@@ -70,18 +75,39 @@
     </div>
   </header>
 
-  <section class="section white" id="work">
+  <section class="section white" id="work" aria-labelledby="preview-heading">
     <div class="wrap">
-      <span class="tag">Example builds</span>
-      <h2>Designed around how local customers choose.</h2>
-      <p class="lead">The layout changes to suit the trade, but the goal stays the same: show what you do, prove you can be trusted and make getting a quote easy.</p>
-      <p class="note"><strong>Concept examples:</strong> these are demonstration designs, not claims of completed client projects. Real client case studies will replace them as projects launch.</p>
-      <div class="showcase">
-        <a class="shot" href="#work"><img src="/assets/joinery-concept.png" loading="lazy" decoding="async" alt="Joinery website concept"><div class="shot-copy"><small>JOINERY CONCEPT</small><h3>Project-led portfolio & quote journey</h3></div></a>
-        <a class="shot" href="#work"><img src="/assets/roofing-concept.png" loading="lazy" decoding="async" alt="Roofing website concept"><div class="shot-copy"><small>ROOFING CONCEPT</small><h3>Trust, services & urgent enquiries</h3></div></a>
-        <a class="shot" href="#work"><img src="/assets/decorator-concept.png" loading="lazy" decoding="async" alt="Decorator website concept"><div class="shot-copy"><small>DECORATING CONCEPT</small><h3>Visual work, reviews & local enquiries</h3></div></a>
-        <div class="shot"><div class="shot-copy"><small>MORE TRADE STARTERS</small><h3>Plumbing, landscaping and other local-service layouts ready to customise</h3></div></div>
+      <span class="tag">Interactive examples</span>
+      <h2 id="preview-heading">Try a website for your trade</h2>
+      <p class="lead">Pick a trade, then try the quote button as a customer. These are fictional examples. Your choices stay in your browser.</p>
+      <div class="switcher" role="group" aria-label="Choose an example trade">
+        <button type="button" aria-pressed="true" data-preview="metalwork">Metalwork</button>
+        <button type="button" aria-pressed="false" data-preview="joinery">Joinery</button>
+        <button type="button" aria-pressed="false" data-preview="roofing">Roofing</button>
+        <button type="button" aria-pressed="false" data-preview="decorating">Decorating</button>
       </div>
+      <div id="trade-site" data-skin="metalwork">
+        <div class="folio-bar"><span class="folio-wordmark"><svg width="23" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V8l10-6 10 6v12M7 20v-9l5-3 5 3v9M12 20v-6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span id="trade-name">Forth Metalwork</span></span><span class="concept-mark">Concept site</span></div>
+        <div class="folio-main">
+          <div class="folio-copy">
+            <p id="trade-location">Falkirk &amp; Central Scotland</p>
+            <h3 id="trade-title" aria-live="polite">Steel gates, made to fit.</h3>
+            <p id="trade-copy">From a single garden gate to a pair of driveway gates, choose a finish and tell us the size of your opening.</p>
+            <button id="open-quote" type="button" aria-haspopup="dialog">Request a quote <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="folio-art"><img id="trade-image" src="/assets/metalwork.svg" width="640" height="440" alt="Illustration of a pair of arched steel gates between stone pillars"></div>
+        </div>
+      </div>
+      <div class="try-bottom"><p id="trade-explain">The sample asks about the opening, finish and fitting so a fabricator can see what the job involves.</p><a href="#enquiry" data-ga-event="cta_click" data-ga-label="preview_mockup">Get a free mock-up for my business <span aria-hidden="true">→</span></a></div>
+      <noscript><p>Enable JavaScript to switch trades and try the quote example, or <a href="#enquiry">request your own mock-up</a>.</p></noscript>
+      <dialog id="quote-demo" aria-labelledby="q-title">
+        <div class="q-head"><span class="tag">Example only</span><button type="button" id="q-close" aria-label="Close example">×</button></div>
+        <h3 id="q-title">Try a quote request</h3>
+        <p class="fine">Change any answer to see what the tradesperson would receive. This demo sends nothing.</p>
+        <div id="questions"></div>
+        <div class="q-answer"><strong>Sample enquiry</strong><p id="q-response" aria-live="polite"></p></div>
+        <a class="btn primary" href="#enquiry" id="q-go">Ask about my website</a>
+      </dialog>
     </div>
   </section>
 
@@ -156,44 +182,38 @@
     </div>
   </section>
 
-  <section class="section" id="enquiry">
+  <section class="section" id="enquiry" aria-labelledby="contact-title">
     <div class="wrap contact">
-      <span class="tag">Free homepage mock-up</span>
-      <h2>Want to see what your business could look like?</h2>
-      <p>Send the basics below. You’ll get a reply from Kiln & Code at <strong>hello@kilnandcode.co.uk</strong>.</p>
-      <form class="enquiry-form" action="https://formsubmit.co/41d8684cdf6e7dfa3ff998f9a939437c" method="POST">
-        <input type="hidden" name="_subject" value="New Kiln & Code website enquiry">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://www.kilnandcode.co.uk/thanks.html">
-        <input type="hidden" name="_url" value="https://www.kilnandcode.co.uk/">
-        <input type="hidden" name="utm_source" data-attribution="utm_source">
-        <input type="hidden" name="utm_medium" data-attribution="utm_medium">
-        <input type="hidden" name="utm_campaign" data-attribution="utm_campaign">
-        <input type="hidden" name="landing_page" data-attribution="landing_page">
-        <input type="hidden" name="referrer" data-attribution="referrer">
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
-        <div class="field"><label for="trade">Trade / service</label><input id="trade" name="trade" required></div>
-        <div class="field"><label for="area">Area you cover</label><input id="area" name="area" required></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field full"><label for="message">What would you like the website to help with?</label><textarea id="message" name="message" required></textarea></div>
-        <p class="form-note">By sending this form, you’re asking Kiln & Code to contact you about your enquiry. See the <a href="#privacy">Privacy Policy</a>. The form is delivered using FormSubmit.</p>
-        <button class="btn primary submit" type="submit" data-ga-event="form_submit_click" data-ga-label="main_enquiry_form">Send enquiry</button>
-      </form>
+      <span class="tag">Get in touch</span>
+      <h2 id="contact-title">Get your free homepage mock-up</h2>
+      <p>Send Kiln &amp; Code a private message on Facebook with your trade, the area you cover and a job you’d like more of. We’ll sketch out a homepage for you to review. There’s no obligation to buy.</p>
       <div class="contact-links">
-        <a class="btn secondary" href="mailto:hello@kilnandcode.co.uk">Prefer email? hello@kilnandcode.co.uk</a>
+        <a class="btn primary" href="https://www.facebook.com/Kilnandcode" target="_blank" rel="noopener noreferrer" data-ga-event="facebook_click" data-ga-label="enquiry_page">Open Kiln &amp; Code on Facebook ↗</a>
       </div>
+      <p class="small-note">Choose <strong>Message</strong> on the page. If you can’t see it, <a href="https://www.facebook.com/122106747045488993/posts/122109705801488993" target="_blank" rel="noopener noreferrer">comment “mock-up” on this post</a>. Keep your contact details private. You’ll need a Facebook account.</p>
+      <details class="helper">
+        <summary>Help me write my message</summary>
+        <div class="brief-fields">
+          <div class="field"><label for="trade">Your trade</label><input id="trade" maxlength="65" placeholder="e.g. metal fabrication" autocomplete="off"></div>
+          <div class="field"><label for="area">Where you work</label><input id="area" maxlength="70" placeholder="e.g. Falkirk and Stirling" autocomplete="off"></div>
+          <div class="field full"><label for="job">Work you’d like more of</label><input id="job" maxlength="110" placeholder="e.g. driveway gates and railings" autocomplete="off"></div>
+        </div>
+        <p id="brief-text">Hi Kiln &amp; Code, could I see a free homepage mock-up for my business?</p>
+        <div class="contact-links">
+          <button type="button" class="btn secondary" id="copy-brief">Copy message</button>
+          <a class="btn primary" href="https://www.facebook.com/Kilnandcode" target="_blank" rel="noopener noreferrer" data-ga-event="facebook_click" data-ga-label="brief_page">Open Facebook ↗</a>
+        </div>
+        <p id="copy-status" role="status" class="small-note">This draft stays in your browser. Paste it into a private message on Facebook and press Send there.</p>
+      </details>
+      <p class="small-note">Our email service is temporarily unavailable. If you’ve already emailed or filled in our previous form and haven’t heard back, please message the page. <a href="#privacy">Privacy policy</a></p>
     </div>
   </section>
 
-  
 <section class="section white" id="privacy">
   <div class="wrap legal-wrap">
     <details class="legal-details">
       <summary>Privacy Policy</summary>
-      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Privacy Policy</h1><p>Last updated: 28 September 2026</p><div class="box"><strong>Contact:</strong> hello@kilnandcode.co.uk</div><p>Kiln & Code is a web-design business based in Scotland and serving the UK. This notice explains how personal information is handled when you visit the website, make an enquiry, become a client, or receive limited business-to-business outreach from us.</p><h2>Information we collect</h2><p>When you contact us or use the enquiry form, we may receive your name, email address, phone number, business details and any information you choose to send. For targeted business outreach, we may also record limited public business-contact information such as a business name, contact name or role where publicly listed, business email or phone number, company status, website status, source links and outreach or opt-out history.</p><h2>Where business-contact information comes from</h2><p>Business-contact information used for outreach may come from publicly available sources such as a business website, Companies House, public trade or local-authority directories, and reputable business listings. Public availability does not by itself mean that a person has consented to marketing.</p><h2>Why we use information</h2><p>We use information to respond to enquiries, prepare website mock-ups and quotes, deliver agreed services, manage payments, keep appropriate business records and, where permitted, carry out proportionate business-to-business outreach. Depending on the situation, our lawful basis may include taking steps at your request before a contract, performing a contract, complying with legal obligations, or legitimate interests after considering the impact on the individual.</p><h2>Business outreach and your choices</h2><p>Our unsolicited email outreach is aimed at corporate businesses and uses verified public business contact routes. We identify Kiln & Code in the message and provide a simple way to object or opt out. We do not treat a public email address as consent, and we do not knowingly send unsolicited electronic-mail marketing to sole traders or other individual subscribers unless a lawful PECR route applies. You can object to direct marketing at any time by replying to an outreach message or emailing hello@kilnandcode.co.uk.</p><h2>Enquiry form provider</h2><p>The website enquiry form is delivered using FormSubmit, which processes the information you enter so it can be emailed to Kiln & Code. FormSubmit states that form submissions may be retained by its service for up to 30 days. You can instead contact us directly by email if you prefer not to use the form.</p><h2>Analytics and cookie choices</h2><p>Google Analytics is optional on this website. It is not loaded unless you choose to accept analytics cookies. If you accept, Google Analytics may set analytics cookies and collect information about visits and pages viewed so we can understand how the site is being used and improve it. Your analytics choice is stored on your device so the website can remember it. You can change your choice at any time using the Cookie settings link in the footer.</p><h2>Who may receive information</h2><p>We may use service providers such as email, website hosting, cloud storage, form delivery and payment providers where necessary to run the business. These providers process information under their own terms and data-protection obligations. We do not sell personal information.</p><h2>How long we keep it</h2><p>We keep information only for as long as reasonably needed for the enquiry, project, accounting, legal, support or outreach purpose for which it was collected. If you object to marketing or opt out, we may keep a minimal suppression record, such as the business/contact identifier and opt-out date, so we can honour that request and avoid contacting you again.</p><h2>Your rights</h2><p>Depending on UK data-protection law and your circumstances, you may have rights to access, correct, erase, restrict or object to certain uses of your information. You have an absolute right to object to the use of your personal data for direct marketing. You may also complain to the UK Information Commissioner’s Office (ICO).</p><h2>Updates</h2><p>We regularly review this notice and will update it if our website, outreach process or service providers materially change how personal information is handled.</p></main></div>
+      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Privacy Policy</h1><p>Last updated 18 December 2026</p><div class="box">Contact <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> by private message.</div><p>Kiln & Code is a web-design business based in Scotland and serving the UK. This notice explains how personal information is handled when you visit the website, make an enquiry, become a client, or receive limited business-to-business outreach from us.</p><h2>Information we collect</h2><p>When you contact us, we may receive your name, email address, phone number, business details and any information you choose to send. For targeted business outreach, we may also record limited public business-contact information such as a business name, contact name or role where publicly listed, business email or phone number, company status, website status, source links and outreach or opt-out history.</p><h2>Where business-contact information comes from</h2><p>Business-contact information used for outreach may come from publicly available sources such as a business website, Companies House, public trade or local-authority directories, and reputable business listings. Public availability does not by itself mean that a person has consented to marketing.</p><h2>Why we use information</h2><p>We use information to respond to enquiries, prepare website mock-ups and quotes, deliver agreed services, manage payments, keep appropriate business records and, where permitted, carry out proportionate business-to-business outreach. Depending on the situation, our lawful basis may include taking steps at your request before a contract, performing a contract, complying with legal obligations, or legitimate interests after considering the impact on the individual.</p><h2>Business outreach and your choices</h2><p>Our unsolicited email outreach is aimed at corporate businesses and uses verified public business contact routes. We identify Kiln & Code in the message and provide a simple way to object or opt out. We do not treat a public email address as consent, and we do not knowingly send unsolicited electronic-mail marketing to sole traders or other individual subscribers unless a lawful PECR route applies. To object to direct marketing, send a private message to <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a> identifying the business address you want removed.</p><h2>Website examples and messages</h2><p>The example quote requests and draft message tool run in your browser. We do not receive those answers or draft text through this page. If you choose to contact us on Facebook, Meta processes your information under its own privacy policy. Comments are public. Please send contact details only in a private message. Our former email enquiry form used FormSubmit and is currently paused.</p><h2>Analytics and cookie choices</h2><p>Google Analytics is optional on this website. It is not loaded unless you choose to accept analytics cookies. If you accept, Google Analytics may set analytics cookies and collect information about visits and pages viewed so we can understand how the site is being used and improve it. Your analytics choice is stored on your device so the website can remember it. You can change your choice at any time using the Cookie settings link in the footer.</p><h2>Who may receive information</h2><p>We may use service providers such as email, website hosting, cloud storage, form delivery and payment providers where necessary to run the business. These providers process information under their own terms and data-protection obligations. We do not sell personal information.</p><h2>How long we keep it</h2><p>We keep information only for as long as reasonably needed for the enquiry, project, accounting, legal, support or outreach purpose for which it was collected. If you object to marketing or opt out, we may keep a minimal suppression record, such as the business/contact identifier and opt-out date, so we can honour that request and avoid contacting you again.</p><h2>Your rights</h2><p>Depending on UK data-protection law and your circumstances, you may have rights to access, correct, erase, restrict or object to certain uses of your information. You have an absolute right to object to the use of your personal data for direct marketing. You may also complain to the UK Information Commissioner’s Office (ICO).</p><h2>Updates</h2><p>We regularly review this notice and will update it if our website, outreach process or service providers materially change how personal information is handled.</p></main></div>
     </details>
   </div>
 </section>
@@ -201,7 +221,7 @@
   <div class="wrap legal-wrap">
     <details class="legal-details">
       <summary>Website Terms</summary>
-      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Website Terms</h1><p>Last updated: 28 September 2026</p><div class="box">These are terms for using this public website. Individual client projects are subject to a separate agreed scope, quote and any service terms provided for that project.</div><h2>Website information</h2><p>We aim to keep this website accurate and useful, but information may change. Package prices shown as “from” prices are indicative starting points and do not create a binding quote or contract.</p><h2>Demo work</h2><p>Concept examples on this site may use fictional businesses and illustrative content to demonstrate possible website styles. They should not be treated as claims that the fictional businesses are real clients.</p><h2>Intellectual property</h2><p>Unless otherwise stated, the Kiln & Code branding, website copy, layouts and original demo material on this site are owned by Kiln & Code or used with permission. You may view the site for normal personal or business evaluation, but you may not copy or republish substantial parts without permission.</p><h2>External services and links</h2><p>Links to third-party services are provided for convenience. We are not responsible for the content, security or availability of third-party sites.</p><h2>Liability</h2><p>Nothing in these terms excludes liability where the law does not allow it to be excluded. Subject to that, this website is provided for general information and we are not responsible for losses caused solely by reliance on information on this public site where a project-specific written agreement would reasonably be expected.</p><h2>Governing law</h2><p>These website terms are governed by the law of Scotland. If you have a question about these terms, email hello@kilnandcode.co.uk.</p></main></div>
+      <div class="legal-content"><main class="wrap"><a class="back" href="/">← Kiln & Code</a><h1>Website Terms</h1><p>Last updated 18 December 2026</p><div class="box">These are terms for using this public website. Individual client projects are subject to a separate agreed scope, quote and any service terms provided for that project.</div><h2>Website information</h2><p>We aim to keep this website accurate and useful, but information may change. Package prices shown as “from” prices are indicative starting points and do not create a binding quote or contract.</p><h2>Demo work</h2><p>Concept examples on this site may use fictional businesses and illustrative content to demonstrate possible website styles. They should not be treated as claims that the fictional businesses are real clients.</p><h2>Intellectual property</h2><p>Unless otherwise stated, the Kiln & Code branding, website copy, layouts and original demo material on this site are owned by Kiln & Code or used with permission. You may view the site for normal personal or business evaluation, but you may not copy or republish substantial parts without permission.</p><h2>External services and links</h2><p>Links to third-party services are provided for convenience. We are not responsible for the content, security or availability of third-party sites.</p><h2>Liability</h2><p>Nothing in these terms excludes liability where the law does not allow it to be excluded. Subject to that, this website is provided for general information and we are not responsible for losses caused solely by reliance on information on this public site where a project-specific written agreement would reasonably be expected.</p><h2>Governing law</h2><p>These website terms are governed by the law of Scotland. For questions about these terms, contact <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer" target="_blank">Kiln &amp; Code on Facebook</a>.</p></main></div>
     </details>
   </div>
 </section>
@@ -218,7 +238,7 @@
 <footer class="footer">
     <div class="wrap footer-row">
       <div><strong>Kiln & Code</strong> · Websites built to win more work.</div>
-      <div>Based in Scotland · Serving the UK · <a href="/web-design-livingston.html">Web design Livingston &amp; West Lothian</a> · hello@kilnandcode.co.uk · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <button type="button" class="footer-cookie-link" data-cookie-settings>Cookie settings</button></div>
+      <div>Based in Scotland · Serving the UK · <a href="/web-design-livingston.html">Web design Livingston &amp; West Lothian</a> · <a href="https://www.facebook.com/Kilnandcode" rel="noopener noreferrer">Facebook</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <button type="button" class="footer-cookie-link" data-cookie-settings>Cookie settings</button></div>
     </div>
   </footer>
 </body>
