@@ -21,6 +21,8 @@ Official Kiln & Code website.
 
 ## Enquiry route
 
-On 18 December 2026 the business mailbox rejected an internal delivery test. The old form sent to that mailbox. The temporary contact route is the company Facebook Page. The trade examples and message helper keep typed values in the visitor’s browser. No customer data is included in links or analytics event names.
+Visitors can use the Facebook page or email hello@kilnandcode.co.uk. The website does not submit messages. A visitor can copy a draft or choose to open it in their email app, then review and send it there. Keep the plain email link and the Facebook route usable without JavaScript.
 
-Once the business inbox receives an independent test, check a reply from the business address and verify FormSubmit delivery before restoring the form. The previous markup is in commit 50c813b. Keep the Facebook option, adjust the enquiry text and privacy contact, and count successful submissions only after a real form submission. Keep personal addresses out of the site.
+The examples and draft fields stay in the browser until a visitor chooses a handoff. Keep personal details out of page URLs, analytics, static links and the public repository. A click, copy or opened draft is not a confirmed enquiry.
+
+The former FormSubmit integration remains paused. Check the current mailbox and reply path with an independent inbox, including spam placement. Verify an end-to-end form submission before bringing back a form or recording a successful submission. The old markup is in commit 50c813b.

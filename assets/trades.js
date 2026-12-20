@@ -151,6 +151,14 @@
   next.addEventListener('click',prepare);
   show(new URLSearchParams(location.search).get('demo'));
   const draft = el('brief-text');
+  const emailLink = el('email-request');
+  // Hand the text to the visitor’s mail app only on request. Keep it out of
+  // link attributes, analytics and the website URL while they are typing.
+  el('email-brief').addEventListener('click', () => {
+    const body = encodeURIComponent(draft.textContent);
+    status.textContent = 'Send the draft in your email app. If it didn’t open, copy the message and email hello@kilnandcode.co.uk.';
+    window.location.assign(emailLink.href + '&body=' + body);
+  });
   const status = el('copy-status');
   const hint=status.textContent;
   function build(){
@@ -162,15 +170,16 @@
   el('copy-brief').addEventListener('click',async()=>{
     try{
       await navigator.clipboard.writeText(draft.textContent);
-      status.textContent='Copied. Open the Kiln & Code page, choose Message, paste your draft and press Send.';
+      status.textContent='Copied. Paste your draft into a private Facebook message or an email to hello@kilnandcode.co.uk.';
     }catch{
       const range=document.createRange();
       range.selectNodeContents(draft);
       const selection=window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent='Select Copy on your device, then paste the text into a private Facebook message.';
+      status.textContent='Select Copy on your device, then paste the draft into an email or private Facebook message.';
     }
   });
   build();
+  el('message-helper').hidden=false;
 })();
