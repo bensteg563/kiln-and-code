@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="366" viewBox="0 0 540 366" fill="none">
+  <title>Folded steel bracket with two fixing holes on each face</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2=".86" y2=".3">
+      <stop stop-color="#aac3d5"/><stop offset=".22" stop-color="#7493ab"/><stop offset=".63" stop-color="#a8bdc9"/><stop offset="1" stop-color="#8ea8ba"/>
+    </linearGradient>
+    <linearGradient id="base" x2=".89" y2=".28">
+      <stop stop-color="#a5bac7"/><stop offset=".48" stop-color="#f4fafb"/><stop offset="1" stop-color="#c0d5de"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".8" y2=".6">
+      <stop stop-color="#d5e5ee"/><stop offset=".43" stop-color="#7194ac"/><stop offset=".63" stop-color="#abc9db"/><stop offset="1" stop-color="#7394a5"/>
+    </linearGradient>
+    <linearGradient id="bend" gradientUnits="userSpaceOnUse" x1="106" y1="216" x2="113" y2="239">
+      <stop stop-color="#5b778e"/><stop offset=".5" stop-color="#3e586e"/><stop offset=".84" stop-color="#91afbe"/><stop offset="1" stop-color="#c2d6de"/>
+    </linearGradient>
+    <pattern id="brushed" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <path d="M0 1H4M0 3H4" stroke="#fff" stroke-width=".55" opacity=".32"/>
+    </pattern>
+    <g id="rear">
+      <ellipse rx="19" ry="22" fill="#132333"/>
+      <path d="M-4-21.5A19 22 0 1 0 18 7Q-9 25-12 0Q-13-13-4-21.5" fill="#455f72"/>
+      <ellipse rx="19" ry="22" stroke="#d5e7eb" stroke-width="1.8"/>
+    </g>
+    <g id="front">
+      <ellipse rx="24" ry="11" fill="#243948"/>
+      <path d="M-24 0C-24-15 24-15 24 0L22 4C17-6-17-6-22 4Z" fill="#557788"/>
+      <ellipse rx="24" ry="11" stroke="#f5faf9" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <path d="M80 260L329 175 480 234 228 332Z" fill="#020b16" opacity=".37"/>
+  <path d="M98 107L318 39Q330 35 337 46L338 159 460 225 459 239 230 311Q222 314 214 310L102 250Q88 242 88 223L88 127Q88 112 98 107Z" fill="url(#edge)"/>
+  <path d="M101 121Q101 112 112 109L325 43Q337 39 337 51L337 155L101 228Z" fill="url(#wall)" stroke="#e1f1f8" stroke-width="1.5"/>
+  <path d="M101 226L337 153Q336 163 349 170L113 243Q101 236 101 226Z" fill="url(#bend)"/>
+  <path d="M113 243L349 170L456 222Q467 228 452 233L231 302Q224 304 215 299Z" fill="url(#base)" stroke="#eefcff" stroke-width="1.2"/>
+  <path d="M101 121L337 50V153L101 225ZM113 243L349 170L455 227L224 300Z" fill="url(#brushed)"/>
+  <path d="M225 303L460 230V239L229 312L222 312Z" fill="#587386"/>
+  <use href="#rear" transform="translate(158 156) skewY(-17)"/><use href="#rear" transform="translate(282 118) skewY(-17)"/>
+  <use href="#front" transform="translate(226 255) rotate(-5)"/><use href="#front" transform="translate(350 216) rotate(-5)"/>
+  <g stroke="#ffb56b" stroke-width="1.6" stroke-linecap="round">
+    <path d="M89 94L79 69M312 25L307 10M83 81L308 13M89 73L83 81L93 84M300 22L308 13L297 11"/>
+    <path d="M200 314L179 337M82 251L65 272M74 262L188 326M79 272L74 262L86 261M184 315L188 326L176 326"/>
+    <path d="M372 221L416 273H482"/>
+    <circle cx="372" cy="221" r="3" fill="#ffb56b"/>
+  </g>
+</svg>

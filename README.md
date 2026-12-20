@@ -5,6 +5,8 @@ Official Kiln & Code website.
 ## Repository structure
 
 - `index.html` — production homepage
+- `web-design-for-fabricators.html` — interactive workshop example. The sample updates in the browser and never sends a quote request. The separate contact buttons are for web design enquiries.
+- `assets/fabricators.css`, `assets/fabricators.js`, `assets/bracket.svg`, `assets/brackets-preview.jpg` — workshop page styles, controls, illustration and social preview
 - `assets/styles.css` — production site styles
 - `assets/*-concept.png` — previous concept images. The interactive examples use trades.js and SVG illustrations
 - `favicon.svg` — browser icon
